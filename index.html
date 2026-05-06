@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IXOVA | Learn. Earn. Grow.</title>
+    <!-- Modern Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --primary: #ffffff;
+            --secondary: #e0e0e0;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-hover: rgba(255, 255, 255, 0.08);
+            --font-family: 'Inter', sans-serif;
+            --gradient-text: linear-gradient(to right, #ffffff, #cccccc);
+            --gradient-accent: linear-gradient(135deg, #ffffff, #aaaaaa);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            line-height: 1.05;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: #000000;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-hover);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Social Links Styling */
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-decoration: none;
+            backdrop-filter: blur(8px);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+            border-color: transparent;
+            color: #000000;
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        .social-icon.instagram:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .social-icon.whatsapp:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        /* Animation utilities */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Effects */
+        .glow-bg {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Mission Section */
+        .mission-quote {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(200,200,200,0.02) 50%, rgba(255,255,255,0.02) 100%);
+            text-align: center;
+        }
+
+        .quote-text {
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 600;
+            line-height: 1.4;
+            color: #ffffff;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: #ffffff;
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+
+        .mission-text {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: inline-block;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 6rem;
+        }
+
+        .hero p.subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            max-width: 650px;
+            margin: 0 auto 3rem;
+            color: #c0c0c0;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Features */
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 3rem 2.5rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: #ffffff;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        /* Workflow */
+        .workflow-stages {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .workflow-line {
+            position: absolute;
+            top: 40px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            z-index: 0;
+        }
+
+        .stage-item {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 25%;
+            padding: 0 1rem;
+        }
+
+        .stage-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #000000;
+            border: 2px solid var(--glass-border);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            transition: all 0.3s;
+            box-shadow: 0 0 0 6px #000000;
+        }
+
+        .stage-item:hover .stage-circle {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2), 0 0 0 6px #000000;
+            transform: scale(1.1);
+        }
+
+        .stage-title {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-desc {
+            font-size: 0.875rem;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .benefit-item svg {
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        /* Registration Form */
+        .registration-section {
+            position: relative;
+        }
+
+        .form-wrapper {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 3.5rem;
+            max-width: 640px;
+            margin: 0 auto;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .form-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #d1d5db;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+        }
+
+        select.form-control option {
+            background-color: #111;
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 1.125rem;
+            font-size: 1.125rem;
+            background: #ffffff;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .submit-btn:hover {
+            background: #e0e0e0;
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .trust-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .feedback.success {
+            display: block;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .feedback.error {
+            display: block;
+            background: rgba(255, 80, 80, 0.1);
+            color: #ffaaaa;
+            border: 1px solid rgba(255, 80, 80, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-inner {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .social-links {
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .workflow-stages {
+                flex-direction: column;
+            }
+            .workflow-line {
+                display: none;
+            }
+            .stage-item {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 2rem;
+            }
+            .form-wrapper {
+                padding: 2rem 1.5rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">IXOVA</a>
+            <div class="social-links">
+                <a href="https://instagram.com/ixova.in" target="_blank" class="social-icon instagram" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="glow-bg"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Learn. Earn. Grow.<br>with IXOVA</h1>
+            <p class="subtitle fade-in delay-100">Master real-world skills, earn through freelancing, and get AI-powered career guidance — all in one platform.</p>
+            <div class="hero-actions fade-in delay-200">
+                <a href="#early-access" class="btn btn-primary">Get Early Access</a>
+                <a href="#features" class="btn btn-secondary">Explore Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <div class="mission-quote fade-in">
+        <div class="container">
+            <div class="quote-icon">“</div>
+            <div class="quote-text">
+                Empowering the next generation to build, earn, and lead — without waiting for graduation.
+            </div>
+            <div class="mission-text">
+                IXOVA bridges the gap between academic learning and real-world impact. We're not just another ed-tech platform; we're an ecosystem where students learn future-proof skills, collaborate on live projects, earn through freelancing, and land dream careers — all guided by AI and driven by community.
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Designed for Students</h2>
+                <p>Everything you need to transition from campus to your dream career, seamlessly integrated into one premium ecosystem.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="feature-card fade-in">
+                    <div class="card-icon">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    </div>
+                    <h3>Learn Skills</h3>
+                    <p>Engage in practical, project-based learning tracks curated by industry experts. Build a portfolio, not just a certificate.</p>
+                </div>
+                
+                <div class="feature-card fade-in delay-100">
+                    <div class="card-icon">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    </div>
+                    <h3>Freelance Opportunities</h3>
+                    <p>Apply your skills instantly on real projects. Earn while you learn and establish a professional track record early on.</p>
+                </div>
+
+                <div class="feature-card fade-in delay-200">
+                    <div class="card-icon">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <h3>AI Career Guidance</h3>
+                    <p>Leverage our intelligent copilot for a personalized roadmap. Get resume reviews, interview prep, and tailored opportunity matching.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why IXOVA / Workflow -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>The IXOVA Advantage</h2>
+                <p>Break free from traditional learning. Experience a holistic cycle designed to accelerate your career trajectory.</p>
+            </div>
+            
+            <div class="workflow-stages fade-in delay-100">
+                <div class="workflow-line"></div>
+                <div class="stage-item">
+                    <div class="stage-circle">1</div>
+                    <h4 class="stage-title">Learn</h4>
+                    <p class="stage-desc">Master future-proof skills.</p>
+                </div>
+                <div class="stage-item">
+                    <div class="stage-circle">2</div>
+                    <h4 class="stage-title">Apply</h4>
+                    <p class="stage-desc">Build real-world projects.</p>
+                </div>
+                <div class="stage-item">
+                    <div class="stage-circle">3</div>
+                    <h4 class="stage-title">Earn</h4>
+                    <p class="stage-desc">Access paid freelancing.</p>
+                </div>
+                <div class="stage-item">
+                    <div class="stage-circle">4</div>
+                    <h4 class="stage-title">Grow</h4>
+                    <p class="stage-desc">Land top job offers.</p>
+                </div>
+            </div>
+            
+            <div class="benefits-grid fade-in delay-200">
+                <div class="benefit-item">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Build real, actionable skills
+                </div>
+                <div class="benefit-item">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Work on real client projects
+                </div>
+                <div class="benefit-item">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Start earning during college
+                </div>
+                <div class="benefit-item">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    AI-guided career roadmap
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section id="early-access" class="registration-section">
+        <div style="position:absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: -1;"></div>
+        
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Secure Your Spot</h2>
+                <p>We are currently onboarding a restricted number of students for our beta launch.</p>
+            </div>
+
+            <div class="form-wrapper fade-in delay-100">
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="college">College / University *</label>
+                            <input type="text" id="college" name="college" class="form-control" placeholder="Institution Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="degree">Degree / BTech *</label>
+                            <select id="degree" name="degree" class="form-control" required>
+                                <option value="">Select Degree</option>
+                                <option value="BTech">BTech / BE</option>
+                                <option value="MTech">MTech / ME</option>
+                                <option value="BCA">BCA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="BSc">BSc</option>
+                                <option value="MSc">MSc</option>
+                                <option value="BCom">BCom</option>
+                                <option value="MCom">MCom</option>
+                                <option value="BA">BA</option>
+                                <option value="MA">MA</option>
+                                <option value="BBA">BBA</option>
+                                <option value="MBA">MBA</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="branch">Branch / Specialization</label>
+                            <select id="branch" name="branch" class="form-control">
+                                <option value="">Select Branch</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Electronics & Communication">Electronics & Communication</option>
+                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Machine Learning">Machine Learning</option>
+                                <option value="Cloud Computing">Cloud Computing</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Management">Management</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Science">Science</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="year">Year of Study *</label>
+                            <select id="year" name="year" class="form-control" required>
+                                <option value="">Select Year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                                <option value="Graduated">Graduated</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="interest">Primary Interest *</label>
+                            <select id="interest" name="interest" class="form-control" required>
+                                <option value="Learning Skills">Learning Skills</option>
+                                <option value="Freelance Opportunities">Freelance Opportunities</option>
+                                <option value="Both" selected>Both</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">Join Early Access</button>
+                    <div class="trust-note">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        No spam. Only early access updates.
+                    </div>
+                    <div id="formFeedback" class="feedback"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="logo" style="font-size: 1.25rem;">IXOVA</div>
+            <div>Built for students, by students.</div>
+            <div class="social-links">
+                <a href="https://instagram.com/ixova.in" target="_blank" class="social-icon instagram" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </a>
+            </div>
+            <div>&copy; 2026 IXOVA. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            const observers = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observers.observe(element);
+            });
+
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.onmousemove = e => {
+                    const rect = card.getBoundingClientRect(),
+                          x = e.clientX - rect.left,
+                          y = e.clientY - rect.top;
+                    card.style.setProperty("--mouse-x", `${x}px`);
+                    card.style.setProperty("--mouse-y", `${y}px`);
+                };
+                card.onmouseleave = () => {
+                    card.style.setProperty("--mouse-x", `50%`);
+                    card.style.setProperty("--mouse-y", `50%`);
+                };
+            });
+
+            const form = document.getElementById('registrationForm');
+            const feedback = document.getElementById('formFeedback');
+            const SHEETDB_URL = 'https://sheetdb.io/api/v1/mygsm5cwthffv';
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const college = document.getElementById('college').value.trim();
+                const degree = document.getElementById('degree').value;
+                const branch = document.getElementById('branch').value;
+                const year = document.getElementById('year').value;
+                const interest = document.getElementById('interest').value;
+                
+                if (!name || !phone || !email || !college || !degree || !year || !interest) {
+                    showFeedback('error', '⚠️ Please fill in all required fields.');
+                    return;
+                }
+                
+                const phoneRegex = /^[6-9]\d{9}$|^\+91[6-9]\d{9}$|^0?[6-9]\d{9}$/;
+                const cleanPhone = phone.replace(/\s/g, '').replace(/^\+91/, '').replace(/^0/, '');
+                if (!phoneRegex.test(cleanPhone) && !phoneRegex.test(phone)) {
+                    showFeedback('error', '⚠️ Please enter a valid 10-digit phone number.');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showFeedback('error', '⚠️ Please enter a valid email address.');
+                    return;
+                }
+                
+                const formData = {
+                    "Full Name": name,
+                    "Phone Number": phone,
+                    "Email": email,
+                    "College/University": college,
+                    "Degree/BTech": degree,
+                    "Branch/Specialization": branch,
+                    "Year of Study": year,
+                    "Interest": interest,
+                    "Submitted At": new Date().toISOString()
+                };
+                
+                const submitBtn = form.querySelector('.submit-btn');
+                const originalText = submitBtn.innerText;
+                
+                submitBtn.innerText = 'Submitting...';
+                submitBtn.disabled = true;
+                feedback.style.display = 'none';
+                
+                try {
+                    const response = await fetch(SHEETDB_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            data: [formData]
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok && result && !result.error) {
+                        showFeedback('success', '🎉 Successfully joined! Check your email for early access updates.');
+                        form.reset();
+                    } else {
+                        throw new Error(result.message || result.error || 'Submission failed');
+                    }
+                } catch (error) {
+                    console.error('Submission Error:', error);
+                    showFeedback('error', '⚠️ Something went wrong: ' + error.message + '. Please try again.');
+                } finally {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                    setTimeout(() => {
+                        feedback.style.display = 'none';
+                    }, 5000);
+                }
+            });
+            
+            function showFeedback(type, message) {
+                feedback.className = `feedback ${type}`;
+                feedback.innerText = message;
+                feedback.style.display = 'block';
+                feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    </script>
+</body>
+</html>
